@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>História de Bela Cruz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;800&family=Alegreya:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: caderno de estudo escolar, caloroso e preciso; cada fato com fonte e grau de certeza.
+   IDEA: um caderno de memória do município, como o mural de uma escola: linha do tempo, documentos, personagens, prova.
+   PICTURE: cena da ribeira: céu azul da bandeira, cruzeiro branco, capela, carnaúbas sobre a faixa amarela.
+   COLOUR and TYPE: azul da bandeira dominante, amarelo-carnaúba de apoio, branco da cruz; Alegreya (títulos) + Alegreya Sans.
+   LAYOUT: cena no topo, abas de estudo, linha do tempo filtrável, cartões, quiz, fontes. */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8ef,#0c1b2e);--ink:light-dark(#14233a,#eef2f7);--mut:light-dark(#4f5d70,#a9b6c8);--blue:light-dark(#1d4f91,#6aa3ea);--sky:light-dark(#2f6fc0,#123a6b);--yel:light-dark(#f2b705,#f2c230);--card:light-dark(#ffffff,#13263f);--line:light-dark(#e2dccb,#244063);--warn:light-dark(#fff3cd,#3a2f0b);--ok:light-dark(#1f7a4d,#5fd39a);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(36px,6vw,52px)}h2{font-size:clamp(28px,4vw,38px)}h3{font-size:21px}
+p{max-width:46em}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:auto}
+.hero{background:var(--sky);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:end;padding:40px max(5vw,16px) 0}
+.hero p{font-size:19px;max-width:34em;color:#e8f0fb}.hero .txt{padding-bottom:40px}
+.scene{width:100%;height:auto;display:block}
+.tag{display:inline-block;background:var(--yel);color:#14233a;font-weight:800;border-radius:99px;padding:4px 14px;font-size:15px;margin-bottom:14px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .scroll{display:flex;gap:6px;max-width:1240px;margin:auto;padding:8px max(5vw,16px)}
+.chip{flex:none;font:inherit;font-weight:500;border:0;background:none;color:var(--ink);padding:10px 16px;border-radius:99px;min-height:44px;cursor:pointer}
+.chip[aria-selected=true],.chip[aria-pressed=true]{background:var(--blue);color:#fff}
+.filters .chip{border:2px solid var(--line)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.scroll{overflow-x:auto}
+section[hidden]{display:none}
+.lead{font-size:19px;color:var(--mut)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+input[type=search]{font:inherit;font-size:16px;padding:10px 14px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:min(100%,320px)}
+.count{color:var(--mut);font-size:15px}
+.tl{list-style:none;margin:24px 0 0;padding:0;border-left:4px solid var(--yel);max-width:880px}
+.tl li{position:relative;padding:0 0 26px 26px}
+.tl li::before{content:"";position:absolute;left:-11px;top:8px;width:18px;height:18px;border-radius:50%;background:var(--blue);border:3px solid var(--bg)}
+.yr{font-family:Alegreya,serif;font-size:28px;color:var(--blue);line-height:1;white-space:nowrap}
+.tl h3{margin:4px 0}.tl p{margin:.3em 0}
+.src{font-size:14px;color:var(--mut)}
+.pill{font-size:13px;font-weight:800;border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:2px;white-space:nowrap;display:inline-block}
+.p-doc{background:light-dark(#dff3e8,#123b28);color:var(--ok)}.p-dv{background:var(--warn);color:light-dark(#7a5a00,#f2c230)}.p-tr{background:light-dark(#ece6f7,#2a2142);color:light-dark(#5b3f9a,#c7b4ff)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card p:last-child{margin-bottom:0}
+.note{background:var(--warn);border-radius:12px;padding:16px 20px;margin-top:22px;max-width:880px}
+blockquote{margin:16px 0;padding:14px 20px;border-left:4px solid var(--yel);background:var(--card);border-radius:0 12px 12px 0;font-style:italic;max-width:880px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px;margin-top:22px}
+.stat b{display:block;font-family:Alegreya,serif;font-size:clamp(28px,4vw,38px);color:var(--blue);line-height:1.1;white-space:nowrap}
+.vote{margin-top:14px}.vrow{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.vrow i{display:block;height:18px;border-radius:4px;background:var(--blue)}.vrow span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.fc{perspective:900px;min-height:190px;cursor:pointer;border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;width:100%}
+.fc .in{position:relative;min-height:190px;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .f,.fc .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:20px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.fc .f{background:var(--card)}.fc .b{background:var(--blue);color:#fff;transform:rotateY(180deg)}
+.fc small{opacity:.75;font-size:14px;margin-top:auto}
+.quiz{max-width:760px;margin-top:20px}
+.opts{display:grid;gap:10px;margin:16px 0}
+.opts button{font:inherit;text-align:left;padding:12px 16px;min-height:48px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.opts button.right{border-color:var(--ok);background:light-dark(#e3f5ea,#123b28)}
+.opts button.wrong{border-color:var(--bad);background:light-dark(#fbe4e2,#3d1513)}
+.btn{font:inherit;font-weight:800;background:var(--yel);color:#14233a;border:0;border-radius:99px;padding:12px 22px;min-height:44px;cursor:pointer}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.fb{min-height:1.6em;font-weight:500}.fb .src{display:block;margin-top:6px}
+ol.fontes li,ul.fontes li{margin-bottom:8px}a{color:var(--blue)}
+footer{border-top:2px solid var(--line);color:var(--mut);font-size:15px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .txt{padding-bottom:0}}
+@media(prefers-reduced-motion:reduce){.fc .in,.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <div class="txt">
+   <span class="tag">Estudo de história local · Ceará</span>
+   <h1>A história de Bela Cruz</h1>
+   <p>Das sesmarias da ribeira do Acaraú e da capela do Sítio Santa Cruz (1732) à emancipação de 1957. Estude pela linha do tempo, leia os documentos, revise com cartões e teste o que aprendeu.</p>
+  </div>
+  <svg class="scene" viewBox="0 0 600 340" role="img" aria-label="Ilustração: cruzeiro branco sobre um alto, capela e carnaúbas sob o céu azul">
+   <defs>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f2b705"/></linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c230"/><stop offset="1" stop-color="#d99a00"/></linearGradient>
+    <g id="palm"><path d="M0 0 C2 -40 -2 -80 2 -120" stroke="#5b3a1a" stroke-width="7" fill="none" stroke-linecap="round"/>
+     <g fill="#2e7d4f"><path d="M2 -120 l-46 -14 l40 22z"/><path d="M2 -120 l44 -18 l-36 26z"/><path d="M2 -120 l-30 -36 l26 30z"/><path d="M2 -120 l30 -38 l-22 34z"/><path d="M2 -120 l-50 10 l44 -4z"/><path d="M2 -120 l52 6 l-44 0z"/><path d="M2 -120 l0 -44 l6 42z"/></g></g>
+   </defs>
+   <circle cx="470" cy="80" r="46" fill="url(#sun)" opacity=".95"/>
+   <path d="M0 260 C120 200 260 190 360 215 C450 236 520 220 600 200 V340 H0z" fill="url(#hill)"/>
+   <path d="M0 300 C150 270 330 280 600 262 V340 H0z" fill="#c98a00" opacity=".55"/>
+   <g transform="translate(250 205)">
+    <rect x="-6" y="-120" width="12" height="122" fill="#fff"/><rect x="-36" y="-92" width="72" height="12" fill="#fff"/>
+    <rect x="2" y="-120" width="4" height="122" fill="#dfe7f2"/>
+    <ellipse cx="0" cy="4" rx="34" ry="6" fill="#000" opacity=".18"/>
+   </g>
+   <g transform="translate(380 228)">
+    <rect x="0" y="-48" width="70" height="50" fill="#fdfbf4"/><path d="M-6 -48 L35 -78 L76 -48z" fill="#b5462b"/>
+    <rect x="26" y="-102" width="18" height="56" fill="#fdfbf4"/><path d="M22 -102 L35 -118 L48 -102z" fill="#b5462b"/>
+    <rect x="28" y="-24" width="14" height="26" rx="7" fill="#1d4f91"/><rect x="31" y="-92" width="8" height="10" rx="4" fill="#1d4f91"/>
+    <rect x="50" y="-48" width="20" height="50" fill="#e4ddc9"/>
+   </g>
+   <use href="#palm" transform="translate(70 290)"/><use href="#palm" transform="translate(130 272) scale(.8)"/>
+   <use href="#palm" transform="translate(540 285) scale(.9)"/><use href="#palm" transform="translate(500 300) scale(.7)"/>
+  </svg>
+ </div>
+</header>
+
+<nav aria-label="Seções"><div class="scroll" role="tablist" id="tabs"></div></nav>
+
+<main>
+<section class="band" id="linha" data-t="Linha do tempo"><div class="wrap">
+ <h2>Linha do tempo</h2>
+ <p class="lead">Os marcos de Bela Cruz em quatro períodos. Cada item diz de onde vem a informação e se ela é documentada, tradição oral ou ponto de divergência.</p>
+ <div class="tools">
+  <div class="filters" id="eras" role="group" aria-label="Filtrar por período"></div>
+  <input type="search" id="q" placeholder="Buscar: capela, Prata, Louzada…" aria-label="Buscar na linha do tempo">
+  <span class="count" id="cnt" aria-live="polite"></span>
+ </div>
+ <ol class="tl" id="tl"></ol>
+</div></section>
+
+<section class="band" id="origem" data-t="Origem e nome" hidden><div class="wrap">
+ <h2>Alto da Genoveva ou Santa Cruz?</h2>
+ <p class="lead">A explicação mais repetida sobre a origem da cidade e a que aparece nos documentos antigos não são a mesma. É um ótimo exemplo de como se faz história.</p>
+ <div class="grid">
+  <div class="card"><h3>A tradição oral <span class="pill p-tr">tradição</span></h3><p>No início do século XVIII, uma mulher chamada Genoveva, rezadeira e benzedeira, teria construído uma casinha numa colina a noroeste da atual Matriz. O lugar ficou conhecido como <b>Alto da Genoveva</b>, e esse seria o primeiro nome do povoado. O nome atual viria da cruz erguida por Frei Vidal da Penha.</p><p class="src">É a versão do histórico do IBGE e de muitos textos sobre a cidade.</p></div>
+  <div class="card"><h3>O que mostram os documentos <span class="pill p-doc">documentado</span></h3><p>A escritura de doação do patrimônio da capela, de <b>12 de setembro de 1732</b>, foi lavrada "neste <b>Sítio de Santa Cruz</b>, Ribeira do Acaracu". Ou seja: o nome Santa Cruz já existia 66 anos antes de Frei Vidal chegar (1798).</p><p class="src">Escritura transcrita por Nicodemos Araújo em <i>Santa Cruz do Acarahú</i> (1936) e reproduzida por Vicente Freitas.</p></div>
+  <div class="card"><h3>Quem foi Genoveva?</h3><p>Vicente Freitas identifica <b>Genoveva Maria de Jesus</b>, que casou em 22 de julho de 1793 com o primo Martinho do Prado Leão e depois foi morar perto da Capela de Santa Cruz. Para ele, "Alto da Genoveva" nomeava só o alto onde ela vivia, nunca o povoado.</p><p class="src">Vicente Freitas, <i>Bela Cruz: biografia do município</i>, cap. III.</p></div>
+  <div class="card"><h3>De Santa Cruz a Bela Cruz (1938)</h3><p>O Decreto-lei federal nº 311, de 2 de março de 1938, determinou que não houvesse, num mesmo estado, cidades ou vilas com o mesmo nome. Assim, o distrito de Santa Cruz passou a se chamar <b>Bela Cruz</b>; o IBGE registra o ato estadual: Decreto nº 448, de 20/12/1938.</p><p class="src">Freitas cita o decreto federal; o IBGE cita o decreto estadual. Os dois atos se completam.</p></div>
+ </div>
+ <div class="note"><b>Para pensar:</b> uma tradição pode guardar memória verdadeira (Genoveva existiu), mas errar a ordem dos fatos. Documentos como escrituras, livros de batismo e cartas de sesmaria ajudam a conferir. Que outra tradição da sua família ou da sua rua você poderia conferir com documentos?</div>
+</div></section>
+
+<section class="band" id="povoadores" data-t="Povoadores" hidden><div class="wrap">
+ <h2>Sesmeiros, gado e as Sete Irmãs</h2>
+ <p class="lead">A ribeira do Acaraú foi ocupada a partir do fim do século XVII por criadores de gado vindos sobretudo de Pernambuco, Paraíba e Rio Grande do Norte, pelas margens do rio.</p>
+ <div class="grid">
+  <div class="card"><h3>1683: a primeira sesmaria</h3><p>Em 23 de setembro de 1683, Manoel de Goes e seis companheiros pernambucanos receberam três léguas cada, rio Acaraú acima a partir das águas doces: 21 léguas ao todo. Por isso Vicente Freitas considera 1683 o início do povoamento.</p><p class="src">Pe. Fortunato Alves Linhares, Revista do Instituto do Ceará, 1922.</p></div>
+  <div class="card"><h3>Os fundadores da capela</h3><p><b>Nicolau da Costa Peixoto</b> (sesmaria confirmada em 1702) e <b>Domingos Aguiar de Oliveira</b> (sesmaria de 1726, no córrego dos Tucuns) doaram à capela meia légua de terra, 40 vacas e 6 éguas. Freitas os chama de "verdadeiros fundadores da cidade"; em 1959 já davam nome a ruas da cidade.</p><p class="src">Escritura de 1732; Lei municipal nº 14/1959.</p></div>
+  <div class="card"><h3>Manoel Vaz Carrasco e as Sete Irmãs</h3><p>Estabelecido no atual território de Bela Cruz, foi pai das "sete irmãs", das quais descendem muitas famílias do Vale do Acaraú. Uma delas, Brites de Vasconcelos, casou com o português José de Araújo Costa.</p><p class="src">Vicente Freitas; Lustosa da Costa.</p></div>
+  <div class="card"><h3>Capitão Diogo Lopes</h3><p>Filho de José de Araújo Costa e Brites de Vasconcelos, nasceu em 8 de março de 1761 na fazenda Lagoa Grande e foi batizado na Capela de Santa Cruz. Médico prático, vereador em Sobral (1789), recebeu em 1817 sesmaria na Lagoa do Mato e no Riacho da Prata. Nicodemos Araújo escreveu sua biografia (1978).</p><p class="src">Livro de batismos, liv. 2, fl. 23v; Datas de Sesmarias, vol. 9.</p></div>
+  <div class="card"><h3>Charqueadas e a "seca grande"</h3><p>No porto do Acaraú, a carne de gado era salgada e seca (charque) e exportada. Segundo Nicodemos Araújo, a atividade durou cerca de meio século e acabou com a seca de 1790–1793.</p><p class="src">Nicodemos Araújo, <i>Almofala e os Tremembés</i> (1981).</p></div>
+  <div class="card"><h3>Política antes da emancipação</h3><p>Filhos de Santa Cruz foram vereadores em Sobral (século XVIII) e na primeira Câmara de Acaraú (1850). No século XX, Nicodemos Araújo foi vereador em Acaraú em 1928 e 1936.</p><p class="src">Vicente Freitas, cap. III.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="fe" data-t="Fé e Matriz" hidden><div class="wrap">
+ <h2>Da ermida de 1732 à Matriz de 1948</h2>
+ <p class="lead">A padroeira é Nossa Senhora da Conceição. A igreja foi o centro em torno do qual o povoado cresceu.</p>
+ <div class="grid">
+  <div class="card"><h3>Primeira capela (1732)</h3><p>Construída após a visita do Pe. Sebastião Vogado de Souto Maior (1731–1732), a noroeste da atual Matriz. Em 1767, o Pe. João Ribeiro Pessoa a registra como a 3ª capela da freguesia da Caiçara (Sobral), "4 léguas da Barra do Acaracu".</p></div>
+  <div class="card"><h3>Segunda capela (1798)</h3><p>Construída onde hoje está a Matriz, sob a direção de <b>Frei Vidal da Penha</b> (Frei Vidal de Frescarolo), capuchinho italiano do Convento da Penha, no Recife, famoso pelas "profecias" que o povo decorava. O Capitão Diogo Lopes ajudou na obra.</p></div>
+  <div class="card"><h3>Reformas</h3><p>1894: reforma do Pe. Francisco Theotime. 1923: remodelação quase total, com um grande cruzeiro de madeira, bento em 1934. Em 8/9/1932, o bicentenário da primeira capela foi festejado com uma pirâmide no local da igrejinha antiga.</p></div>
+  <div class="card"><h3>Paróquia (1941)</h3><p>Em 29 de dezembro de 1941, Dom José Tupinambá da Frota, bispo de Sobral, criou a Paróquia de N. S. da Conceição de Bela Cruz, desmembrada de Acaraú. O primeiro vigário, <b>Pe. Odécio Loiola Sampaio</b>, tomou posse em 11/1/1942 e ficou até 1996.</p></div>
+  <div class="card"><h3>A Matriz atual (1948)</h3><p>Reconstruída de 1945 a 1948 pelo arquiteto e escultor italiano <b>Agostinho Balmes Odísio</b> (Turim, 1881; aluno de Rodin), sua última obra. Bênção em <b>21 de setembro de 1948</b>. Torre de 35 m com imagem de N. S. da Conceição de 3 m.</p></div>
+  <div class="card"><h3>Capelas do distrito de Prata</h3><p>N. S. do Livramento, na vila de Prata (inaugurada em 14/12/1940); São Miguel, no Riacho da Prata (1961); N. S. de Fátima, em Correguinho (1966).</p></div>
+ </div>
+ <p class="src" style="margin-top:18px">Fonte desta seção: Vicente Freitas, cap. IV, com documentos transcritos de Nicodemos Araújo e da Revista do Instituto do Ceará.</p>
+</div></section>
+
+<section class="band" id="emancipacao" data-t="Emancipação" hidden><div class="wrap">
+ <h2>Meio século de luta pela emancipação</h2>
+ <p class="lead">A campanha começou em 1906. Só em 1957 Bela Cruz deixou de ser distrito de Acaraú.</p>
+ <div class="grid">
+  <div class="card"><h3>Os passos</h3><p><b>1923</b>: Lei municipal nº 94 de Acaraú cria o distrito de Santa Cruz. <b>1937</b>: Lei nº 10 cria a subprefeitura. <b>1953</b>: requerimento com 130 eleitores chega à Assembleia. <b>1956</b>: novo pedido do deputado Manoel Gomes Sales, aprovado pela Câmara de Acaraú (19/9).</p></div>
+  <div class="card"><h3>O plebiscito de 30/12/1956</h3><p>1.283 eleitores qualificados; 1.060 votaram em cinco seções (sede, Prata e São Gonçalo).</p>
+   <div class="vote" aria-label="Resultado do plebiscito">
+    <div class="vrow"><span>Sim</span><i style="width:99.3%"></i><span>1.053</span></div>
+    <div class="vrow"><span>Não</span><i style="width:.6%;min-width:3px"></i><span>1</span></div>
+    <div class="vrow"><span>Em branco</span><i style="width:.6%;min-width:3px"></i><span>6</span></div>
+   </div><p class="src">Jornal <i>O Acaraú</i>, 15/1/1957. Junta: Pe. Odécio, Francisco das Chagas Silveira e Nicodemos Araújo.</p></div>
+  <div class="card"><h3>A Lei nº 3.538</h3><p>Em <b>23 de fevereiro de 1957</b>, o governador Paulo Sarasate veio a Bela Cruz assinar a lei que criou o município. Por isso o aniversário da cidade é 23 de fevereiro.</p><p class="src">Texto da lei transcrito por Vicente Freitas. Obs.: o histórico do IBGE traz "23-11-1957", provável erro de digitação.</p></div>
+  <div class="card"><h3>Instalação (25/3/1959)</h3><p>Eleito em 3/10/1958 como candidato único, <b>Mário Domingues Louzada</b> tomou posse como 1º prefeito, com o vice José Anselmo de Araújo e a 1ª Câmara, presidida por Raimundo Magalhães Rocha.</p><p class="src">Ata de instalação transcrita por Vicente Freitas.</p></div>
+ </div>
+ <blockquote>"…declarou instalado o novo município de Bela Cruz, criado pela Lei nº 3.538, de 23 de fevereiro de 1957, e constituído com território desmembrado do município de Acaraú."<br><span class="src" style="font-style:normal">Ata da sessão de instalação, 25 de março de 1959</span></blockquote>
+</div></section>
+
+<section class="band" id="vida" data-t="Escola, cultura, economia" hidden><div class="wrap">
+ <h2>Escola, cultura e trabalho</h2>
+ <div class="grid">
+  <div class="card"><h3>Primeira escola (1857)</h3><p>Criada pela Lei provincial nº 801, de 5/8/1857. Professores: Aureliano Pessoa, Manoel Jorge Vieira e, a partir de 1876, <b>Nicácio Barbosa Cordeiro</b>, o mestre que marcou época. Depois vieram Júlia Adélia Cordeiro e <b>Marieta Santos</b> (até 1949), que dá nome à escola inaugurada em 1976.</p></div>
+  <div class="card"><h3>Imprensa e letras</h3><p>Em 1933–34, os jovens Nicodemos Araújo, Joca Lopes, Pedro Augusto da Silveira e Manoel Fonteles fizeram o jornal <i>Alvorada</i>. De 1948 a 1955, Nicodemos redigiu <i>O Acaraú</i>, com seção para estudantes. Em 1950, Mário Louzada criou o serviço de alto-falantes "A Voz de Bela Cruz".</p></div>
+  <div class="card"><h3>Hino e bandeira</h3><p>Hino: letra de João Damasceno Vasconcelos, música de Joca Lopes, cantado pela primeira vez em 1949. Bandeira (Lei nº 227): campo azul em forma de cálice, faixa amarela com três carnaúbas, cruz branca e o mapa do município.</p><p class="src">Livreto histórico dos símbolos de Bela Cruz (Mapa Cultural do Ceará).</p></div>
+  <div class="card"><h3>Folclore</h3><p>O reisado chegou no século XIX e é a principal brincadeira popular, a partir de 6 de janeiro. Um de seus personagens, o "Vaz Carrasco", lembra o velho povoador pai das sete irmãs.</p></div>
+  <div class="card"><h3>Economia</h3><p>Farinha e polvilho de mandioca, cera de carnaúba para exportação, rapadura e aguardente (engenho de 1908), algodão (1910), castanha de caju (IACOL, 1965). Hoje: agricultura, carnaúba, pecuária, móveis, cerâmica e artesanato (redes, labirinto, bordado).</p></div>
+  <div class="card"><h3>A "Velha do Chapéu Grande"</h3><p>Nome popular da seca e da fome no sertão, tema de um capítulo do livro de Vicente Freitas. As secas, como a de 1790–1793, marcaram a vida da ribeira.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="hoje" data-t="Bela Cruz hoje" hidden><div class="wrap">
+ <h2>Bela Cruz hoje</h2>
+ <p class="lead">Município do litoral norte, na microrregião do Litoral de Camocim e Acaraú, a cerca de 240 km de Fortaleza. Faz limite com Acaraú, Camocim, Cruz, Granja, Jijoca de Jericoacoara e Marco. Quem nasce lá é <b>belacruzense</b>.</p>
+ <div class="stats">
+  <div class="card stat"><b>32.775</b>habitantes (Censo 2022, IBGE)</div>
+  <div class="card stat"><b>30.878</b>habitantes (Censo 2010, IBGE)</div>
+  <div class="card stat"><b>842 km²</b>de área (IBGE)</div>
+  <div class="card stat"><b>2</b>distritos: Bela Cruz (sede) e Prata</div>
+  <div class="card stat"><b>23 fev</b>aniversário (Lei 3.538, 1957)</div>
+  <div class="card stat"><b>1.096 mm</b>de chuva por ano, em média</div>
+ </div>
+</div></section>
+
+<section class="band" id="cartoes" data-t="Cartões" hidden><div class="wrap">
+ <h2>Cartões de revisão</h2>
+ <p class="lead">Toque no cartão para ver a resposta.</p>
+ <div class="grid" id="fcs"></div>
+</div></section>
+
+<section class="band" id="quiz" data-t="Quiz" hidden><div class="wrap">
+ <h2>Teste o que aprendeu</h2>
+ <p class="lead">Dez perguntas sorteadas de um banco de vinte.</p>
+ <div class="quiz" id="qz"></div>
+</div></section>
+
+<section class="band" id="fontes" data-t="Fontes" hidden><div class="wrap">
+ <h2>Fontes</h2>
+ <h3>Livro principal</h3>
+ <ul class="fontes"><li>ARAÚJO, Vicente Freitas de. <i>Bela Cruz: biografia do município</i>. 2. ed. Joinville: Clube de Autores, 2013. Transcreve escrituras, leis, atas e livros paroquiais.</li></ul>
+ <h3>Livros de Nicodemos Araújo (1905–1999)</h3>
+ <p>Poeta, jornalista e historiador belacruzense. As informações dele neste app vêm das citações e transcrições feitas por Vicente Freitas; os livros não foram consultados diretamente.</p>
+ <ul class="fontes">
+  <li><i>Santa Cruz do Acarahú</i> (1936): escritura de 1732 e o bicentenário da capela.</li>
+  <li><i>Bela Cruz: de prédio rústico à cidade</i> (Editora A Fortaleza, 1967).</li>
+  <li><i>Descendência de meus avós</i> (1977).</li>
+  <li><i>Capitão Diogo Lopes</i> (Edições UFC, 1978).</li>
+  <li><i>Almofala e os Tremembés</i> (Secretaria de Cultura e Desporto, 1981): as charqueadas.</li>
+  <li><i>Município de Bela Cruz</i> (1985) e <i>Município de Acaraú</i>.</li>
+ </ul>
+ <h3>Na internet</h3>
+ <ol class="fontes">
+  <li><a href="https://biblioteca.ibge.gov.br/visualizacao/dtb/ceara/belacruz.pdf">IBGE: histórico e formação administrativa de Bela Cruz</a></li>
+  <li><a href="https://www.ibge.gov.br/cidades-e-estados/ce/bela-cruz.html">IBGE Cidades: Bela Cruz</a></li>
+  <li><a href="https://www.ipece.ce.gov.br/wp-content/uploads/sites/45/2018/09/Bela_Cruz_2017.pdf">IPECE: Perfil Municipal de Bela Cruz</a></li>
+  <li><a href="https://mapacultural.secult.ce.gov.br/files/agent/137160/livreto-historico-dos-simbolos-de-bela-cruz.pdf">Mapa Cultural do Ceará: livreto histórico dos símbolos de Bela Cruz</a></li>
+  <li><a href="https://memoriabelacruzense.blogspot.com/">Blog Memória Belacruzense</a></li>
+ </ol>
+ <div class="note">Encontrou um erro ou tem um documento que esclarece uma divergência? Anote a fonte (livro, página, documento) para que a correção possa ser conferida.</div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">Material de estudo sobre a história de Bela Cruz (CE), baseado principalmente na obra de Vicente Freitas e nos livros de Nicodemos Araújo que ela cita.</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const VF='Vicente Freitas',NA='Nicodemos Araújo, citado por Vicente Freitas';
+// [ano, período, título, texto, fonte, tipo: doc | dv | tr]
+const TL=[
+ ["1683","col","Primeira sesmaria da ribeira","Em 23 de setembro, Manoel de Goes e seis companheiros pernambucanos recebem 21 léguas de terra no rio Acaraú, a partir das águas doces. Para Vicente Freitas, é o início do povoamento de Bela Cruz.","Pe. Fortunato Linhares; "+VF,"doc"],
+ ["1702","col","Nicolau da Costa Peixoto","Em 14 de outubro, pede a confirmação de sua sesmaria. Fixa residência onde hoje está a cidade.",VF,"doc"],
+ ["1726","col","Sesmaria de Domingos Aguiar","Em 19 de agosto, Domingos Aguiar de Oliveira recebe terras no córrego dos Tucuns, vizinhas às de Nicolau.",VF,"doc"],
+ ["1732","col","A capela do Sítio Santa Cruz","Após a visita do Pe. Sebastião Vogado de Souto Maior, ergue-se uma capela a N. S. da Conceição. Em 12 de setembro, Domingos Aguiar e Nicolau da Costa doam meia légua de terra, 40 vacas e 6 éguas para o patrimônio. A escritura já fala em \"Sítio de Santa Cruz\".",NA,"doc"],
+ ["1761","col","Nasce o Capitão Diogo Lopes","Em 8 de março, na fazenda Lagoa Grande. É batizado na Capela de Santa Cruz no dia 22.","Livro de batismos; "+VF,"doc"],
+ ["1790","col","A seca grande","A seca de 1790–1793 arruína as charqueadas do Acaraú, que exportavam carne seca.",NA,"doc"],
+ ["1793","col","Genoveva Maria de Jesus","Casa com Martinho do Prado Leão e vai morar perto da capela. Daí viria o nome \"Alto da Genoveva\". A tradição oral a coloca como primeira moradora, o que Freitas contesta.",VF,"tr"],
+ ["1798","col","Frei Vidal da Penha","O missionário capuchinho dirige a construção de uma segunda capela, maior, no local da atual Matriz. O IBGE atribui o nome da cidade à cruz que ele ergueu; a escritura de 1732 mostra que o nome Santa Cruz é anterior.","IBGE; "+VF,"dv"],
+ ["1817","col","Sesmaria de Diogo Lopes","Em 18 de junho, o governador Manoel Ignácio de Sampaio concede três léguas na Lagoa do Mato e no Riacho da Prata.","Datas de Sesmarias, vol. 9","doc"],
+ ["1850","imp","Primeira Câmara de Acaraú","Filhos de Diogo Lopes, Simplício e Manoel de Araújo Costa, são eleitos vereadores.",VF,"doc"],
+ ["1857","imp","Primeira escola","A Lei provincial nº 801, de 5 de agosto, cria a escola da povoação. Primeiro professor: Aureliano Pessoa.",VF,"doc"],
+ ["1876","imp","Professor Nicácio","Chega Nicácio Barbosa Cordeiro, mestre que se torna um dos maiores benfeitores do lugar.",VF,"doc"],
+ ["1890","rep","Distrito de Santa Cruz (IBGE)","Segundo o IBGE, o Decreto estadual nº 60, de 6 de setembro, cria o distrito, subordinado a Acaraú.","IBGE","dv"],
+ ["1894","rep","Reforma da capela","O Pe. Francisco Theotime reforma a capela em novembro e dezembro.",VF,"doc"],
+ ["1906","rep","Começa a campanha","Líderes de Santa Cruz iniciam a luta pela criação do município, que só se realiza meio século depois.",VF,"doc"],
+ ["1923","rep","Distrito de Santa Cruz (lei de Acaraú)","A Lei municipal nº 94, de 29 de junho, assinada pelo prefeito Manoel Albano da Silveira, cria o distrito com limites definidos. Começa também a grande remodelação da capela.",VF,"doc"],
+ ["1932","rep","Bicentenário da capela","Em 8 de setembro, festa e bênção de uma pirâmide no local da primeira igrejinha.",NA,"doc"],
+ ["1936","rep","Primeiro livro de história local","Nicodemos Araújo publica Santa Cruz do Acarahú.",VF,"doc"],
+ ["1937","rep","Subprefeitura","A Lei nº 10 de Acaraú cria a subprefeitura de Santa Cruz; primeiro subprefeito: Benedito de Carvalho. O livro dá 18 de janeiro no texto e 18 de fevereiro na lei transcrita.",VF,"dv"],
+ ["1938","rep","Nasce o nome Bela Cruz","Por causa do Decreto-lei federal nº 311 (2 de março), que proibiu nomes repetidos, Santa Cruz passa a Bela Cruz. O IBGE registra o Decreto estadual nº 448, de 20 de dezembro.","IBGE; "+VF,"doc"],
+ ["1941","rep","Paróquia de Bela Cruz","Em 29 de dezembro, Dom José Tupinambá da Frota cria a paróquia. O Pe. Odécio Loiola Sampaio toma posse em 11/1/1942.","Portaria do bispo; "+VF,"doc"],
+ ["1948","rep","A nova Matriz","Em 21 de setembro, bênção da Matriz reconstruída pelo arquiteto italiano Agostinho Balmes Odísio.",VF,"doc"],
+ ["1949","rep","O hino","O hino de João Damasceno Vasconcelos e Joca Lopes é cantado pela primeira vez.","Livreto dos símbolos","doc"],
+ ["1953","rep","Requerimento de 130 eleitores","Liderado por José Ludgero da Silveira, chega à Assembleia em 1º de setembro, mas Acaraú não aceita os limites.",NA,"doc"],
+ ["1956","rep","Plebiscito","Em 30 de dezembro, 1.053 votos SIM, 1 NÃO e 6 brancos.","Jornal O Acaraú; "+VF,"doc"],
+ ["1957","mun","Criação do município","Em 23 de fevereiro, o governador Paulo Sarasate assina em Bela Cruz a Lei nº 3.538. É o aniversário da cidade.","Texto da lei; "+VF,"doc"],
+ ["1958","mun","Primeira eleição e distrito de Prata","Em 3 de outubro, Mário Louzada é eleito prefeito, candidato único (no capítulo sobre ele, o livro diz 15 de novembro). Em 30 de dezembro, a Lei nº 4.439 cria o distrito de Prata.","Ata de instalação; "+VF,"dv"],
+ ["1959","mun","Instalação do município","Em 25 de março tomam posse o prefeito Mário Domingues Louzada, o vice José Anselmo de Araújo e a 1ª Câmara.","Ata de instalação","doc"],
+ ["1960","mun","Luz elétrica","Em 21 de dezembro é inaugurada a iluminação pública na sede, com gerador a diesel.",VF,"doc"],
+ ["1961","mun","Morte do 1º prefeito","Mário Louzada morre em 19 de dezembro, em Fortaleza, aos 56 anos, durante o mandato.","João Damasceno Vasconcelos, 1971","doc"],
+ ["1965","mun","Castanha de caju","Em 1º de setembro é inaugurada a IACOL, indústria de beneficiamento de castanha.",VF,"doc"],
+ ["1976","mun","Escola Marieta Santos","Inaugurada em 29 de março a escola de ensinos fundamental e médio.",VF,"doc"],
+ ["2022","mun","Censo","O IBGE conta 32.775 habitantes, contra 30.878 em 2010.","IBGE","doc"]];
+const ERAS=[["all","Todos"],["col","Colônia (até 1822)"],["imp","Império (1822–1889)"],["rep","Distrito (1889–1956)"],["mun","Município (1957–)"]];
+const TYPE={doc:["p-doc","documentado"],dv:["p-dv","fontes divergem"],tr:["p-tr","tradição oral"]};
+let era='all';
+const tl=document.getElementById('tl'),q=document.getElementById('q'),cnt=document.getElementById('cnt'),eras=document.getElementById('eras');
+eras.innerHTML=ERAS.map(([k,t])=>`<button class="chip" data-e="${k}" aria-pressed="${k=='all'}">${esc(t)}</button>`).join('');
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+function drawTL(){
+ const term=norm(q.value.trim());
+ const rows=TL.filter(r=>(era=='all'||r[1]==era)&&(!term||norm(r.join(' ')).includes(term)));
+ tl.innerHTML=rows.length?rows.map(([y,,t,d,s,c])=>`<li><div class="yr">${esc(y)}</div><h3>${esc(t)}<span class="pill ${TYPE[c][0]}">${TYPE[c][1]}</span></h3><p>${esc(d)}</p><div class="src">Fonte: ${esc(s)}</div></li>`).join(''):'<li><p>Nenhum marco encontrado. Tente outra palavra ou o período "Todos".</p></li>';
+ cnt.textContent=rows.length+' de '+TL.length+' marcos';
+}
+eras.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;era=b.dataset.e;eras.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));drawTL()});
+q.addEventListener('input',drawTL);drawTL();
+
+const FC=[["Qual era o nome do lugar na escritura de 1732?","Sítio de Santa Cruz"],["Segundo a tradição oral, qual seria o primeiro nome?","Alto da Genoveva"],["Quem doou o patrimônio da primeira capela?","Nicolau da Costa Peixoto e Domingos Aguiar de Oliveira (1732)"],["O que foi doado à capela em 1732?","Meia légua de terra, 40 vacas e 6 éguas"],["Quem dirigiu a construção da 2ª capela, em 1798?","Frei Vidal da Penha (Frei Vidal de Frescarolo)"],["Quem recebeu a primeira sesmaria da ribeira, em 1683?","Manoel de Goes e seis companheiros pernambucanos"],["Quem foi o Capitão Diogo Lopes?","Povoador nascido em 1761 na Lagoa Grande; vereador em Sobral, sesmeiro da Lagoa do Mato"],["Por que Santa Cruz virou Bela Cruz em 1938?","O Decreto-lei federal nº 311 proibiu cidades e vilas com o mesmo nome num estado"],["Quando foi criada a paróquia?","29 de dezembro de 1941; 1º vigário: Pe. Odécio Loiola Sampaio"],["Quem projetou a Matriz atual?","Agostinho Balmes Odísio, arquiteto e escultor italiano (bênção em 1948)"],["Resultado do plebiscito de 1956?","1.053 SIM, 1 NÃO, 6 brancos"],["Que lei criou o município, e quando?","Lei estadual nº 3.538, de 23 de fevereiro de 1957"],["Quando o município foi instalado?","25 de março de 1959"],["Quem foi o primeiro prefeito?","Mário Domingues Louzada (1959–1961)"],["Quem foi Nicodemos Araújo?","Poeta, jornalista e historiador de Bela Cruz (1905–1999)"],["Quem foi o professor Nicácio?","Nicácio Barbosa Cordeiro, mestre da povoação a partir de 1876"]];
+const fcs=document.getElementById('fcs');
+fcs.innerHTML=FC.map(([a,b],i)=>`<button class="fc" aria-label="Cartão ${i+1}: ${esc(a)}"><div class="in"><div class="f"><b>${esc(a)}</b><small>Toque para virar</small></div><div class="b">${esc(b)}</div></div></button>`).join('');
+fcs.addEventListener('click',e=>{const b=e.target.closest('.fc');if(b)b.classList.toggle('flip')});
+
+const Q=[["Qual nome aparece na escritura de doação de 1732?",["Alto da Genoveva","Sítio de Santa Cruz","Bela Cruz","Lagoa do Mato"],1,"A escritura foi lavrada \"neste Sítio de Santa Cruz, Ribeira do Acaracu\"."],
+["De qual município Bela Cruz foi desmembrada?",["Camocim","Sobral","Acaraú","Marco"],2,"Lei nº 3.538, de 1957."],
+["Quem assinou a Lei nº 3.538 em Bela Cruz?",["Flávio Marcílio","Paulo Sarasate","Virgílio Távora","Manoel Duca da Silveira"],1,"O governador Paulo Sarasate veio à cidade em 23/2/1957."],
+["Quem foi o primeiro prefeito?",["José Anselmo de Araújo","Mário Domingues Louzada","Nicodemos Araújo","Benedito de Carvalho"],1,"Tomou posse em 25/3/1959."],
+["Por que o nome mudou para Bela Cruz em 1938?",["Por pedido do bispo","Porque uma lei federal proibiu nomes de lugares repetidos","Por causa de uma nova cruz","Por votação popular"],1,"Decreto-lei federal nº 311, de 2/3/1938."],
+["Qual distrito foi criado em 30/12/1958?",["Prata","São Gonçalo","Correguinho","Lagoa do Mato"],0,"Lei estadual nº 4.439."],
+["Quem é a padroeira de Bela Cruz?",["N. S. de Fátima","N. S. da Conceição","N. S. do Livramento","Santa Luzia"],1,"Desde a capela de 1732."],
+["Em que ano Frei Vidal da Penha dirigiu a construção da segunda capela?",["1732","1798","1894","1948"],1,"No local da atual Matriz."],
+["Quantos votos SIM teve o plebiscito de 1956?",["130","1.060","1.053","1.283"],2,"1.053 SIM, 1 NÃO e 6 brancos."],
+["Em que data o município foi instalado?",["23/2/1957","25/3/1959","3/10/1958","21/9/1948"],1,"Posse do prefeito, vice e Câmara."],
+["Quem projetou a Matriz reconstruída de 1945 a 1948?",["Pe. Odécio Loiola Sampaio","Agostinho Balmes Odísio","Frei Vidal da Penha","Pe. Theotime"],1,"Arquiteto e escultor italiano nascido em Turim."],
+["Quem foi o primeiro vigário da paróquia?",["Pe. Sabino de Lima","Pe. Odécio Loiola Sampaio","Pe. Francisco Olinto","Dom José Tupinambá da Frota"],1,"De 1942 a 1996."],
+["Em que ano foi concedida a primeira sesmaria da ribeira do Acaraú?",["1587","1683","1732","1817"],1,"A Manoel de Goes e companheiros, em 23/9/1683."],
+["O que Domingos Aguiar e Nicolau da Costa doaram à capela?",["Um sino e uma imagem","Meia légua de terra, 40 vacas e 6 éguas","Uma fazenda inteira","Dinheiro da loteria"],1,"Escritura de 12/9/1732."],
+["Quem foi Nicodemos Araújo?",["O primeiro prefeito","Poeta, jornalista e historiador belacruzense","O arquiteto da Matriz","Um sesmeiro do século XVIII"],1,"Viveu de 1905 a 1999."],
+["Qual jornal os jovens de Bela Cruz criaram em 1933–34?",["Alvorada","Correio da Semana","O Povo","A Comuna"],0,"Com Nicodemos Araújo, Joca Lopes e outros."],
+["Em que ano foi criada a primeira escola da povoação?",["1768","1857","1942","1976"],1,"Lei provincial nº 801, de 5/8/1857."],
+["Qual palmeira aparece três vezes na bandeira?",["Coqueiro","Babaçu","Carnaúba","Buriti"],2,"Base da cera exportada pelo município."],
+["Quando chegou a iluminação pública à sede?",["1948","1959","21/12/1960","1982"],2,"Gerador a diesel instalado por Mário Louzada."],
+["Qual era a população em 2022?",["12.146","30.878","32.775","42.000"],2,"Censo 2022 do IBGE."]];
+const qz=document.getElementById('qz');let set=[],qi=0,pts=0,best=0;
+try{best=+localStorage.getItem('bc-best')||0}catch(e){}
+function start(){set=Q.map((x,i)=>[Math.random(),i]).sort((a,b)=>a[0]-b[0]).slice(0,10).map(x=>Q[x[1]]);qi=0;pts=0;show()}
+function show(){
+ if(qi>=set.length){if(pts>best){best=pts;try{localStorage.setItem('bc-best',best)}catch(e){}}
+  qz.innerHTML=`<h3>Você acertou ${pts} de ${set.length}</h3><p>${pts==set.length?'Excelente! Você domina a história de Bela Cruz.':pts>=7?'Muito bem! Revise os cartões para chegar a 10.':'Volte à linha do tempo e tente de novo.'}</p><p class="src">Seu melhor resultado neste aparelho: ${best} de 10</p><button class="btn" id="again">Novo quiz</button>`;return}
+ const [t,o]=set[qi];
+ qz.innerHTML=`<div class="src">Pergunta ${qi+1} de ${set.length} · acertos: ${pts}</div><div class="bar"><i style="width:${qi/set.length*100}%"></i></div><h3>${esc(t)}</h3><div class="opts">${o.map((x,i)=>`<button data-i="${i}">${esc(x)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div>`}
+qz.addEventListener('click',e=>{
+ if(e.target.id=='again'){start();return}
+ if(e.target.id=='next'){qi++;show();return}
+ const b=e.target.closest('.opts button');if(!b||qz.querySelector('.right'))return;
+ const [,,r,ex]=set[qi],i=+b.dataset.i;
+ qz.querySelectorAll('.opts button')[r].classList.add('right');if(i==r)pts++;else b.classList.add('wrong');
+ qz.querySelector('.fb').innerHTML=`${i==r?'Certo!':'Não foi dessa vez. A resposta está em verde.'}<span class="src">${esc(ex)}</span><button class="btn" id="next" style="margin-top:10px">Próxima</button>`;
+});
+start();
+
+const secs=[...document.querySelectorAll('main section')],tabs=document.getElementById('tabs');
+tabs.innerHTML=secs.map(s=>`<button class="chip" role="tab" data-id="${s.id}" aria-selected="false">${esc(s.dataset.t)}</button>`).join('');
+function go(id){if(!secs.some(s=>s.id==id))id='linha';secs.forEach(s=>s.hidden=s.id!=id);tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id==id))}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;location.hash=b.dataset.id;go(b.dataset.id);b.scrollIntoView({block:'nearest',inline:'nearest'});const n=document.querySelector('nav');if(window.scrollY>n.offsetTop)window.scrollTo({top:n.offsetTop})});
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
+go(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
